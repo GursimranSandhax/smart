@@ -11,8 +11,26 @@ exports.createRequirement = async (req, res) => {
 
 exports.getRequirements = async (req, res) => {
   try {
-    const requirements = await Requirement.find();
+    const requirements = await Requirement.find().sort({
+      day: 1,
+      startTime: 1
+    });
+
     res.json(requirements);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+exports.updateRequirement = async (req, res) => {
+  try {
+    const requirement = await Requirement.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+
+    res.json(requirement);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }

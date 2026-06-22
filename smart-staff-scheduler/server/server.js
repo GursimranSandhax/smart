@@ -25,6 +25,7 @@ app.get("/", (req, res) => {
 app.get("/test", (req, res) => {
   res.json({ message: "Server working" });
 });
+console.log("MONGO URI:", process.env.MONGO_URI);
 
 mongoose
   .connect(process.env.MONGO_URI)
@@ -35,5 +36,6 @@ mongoose
     });
   })
   .catch((err) => {
-    console.log("MongoDB Error:", err.message);
+    console.error("MongoDB Full Error:");
+    console.error(err);
   });
